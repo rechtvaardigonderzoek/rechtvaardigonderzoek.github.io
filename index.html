@@ -230,6 +230,7 @@ ol.notes li:target{background:var(--paper-2);outline:6px solid var(--paper-2)}
 .pdf-btn svg{width:17px;height:17px;color:var(--marigold)}
 .pdf-btn:hover{background:var(--marigold);color:var(--marigold-ink)}
 .pdf-btn:hover svg{color:var(--marigold-ink)}
+.pdf-btn.en{top:calc(110px + env(safe-area-inset-top,0px));font-size:.78rem;letter-spacing:.06em}
 .toolkit-btn{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 1rem;font-family:var(--font-head);font-weight:800;font-size:.95rem;background:var(--marigold);color:var(--marigold-ink);border-radius:999px;padding:.6rem 1.1rem .6rem .9rem;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .toolkit-btn svg{width:18px;height:18px}
 .toolkit-btn small{font-weight:500;opacity:.8;font-size:.8rem}
@@ -260,6 +261,9 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
 
 <a class="pdf-btn" id="pdfBtn" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF gedownload" href="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" download="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" target="_blank" rel="noopener" aria-label="Download het position paper als PDF (6 pagina’s, 0,6 MB)">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF
+</a>
+<a class="pdf-btn en" id="pdfBtnEn" lang="en" data-goatcounter-click="pdf-download-en" data-goatcounter-title="PDF downloaded (English)" href="relational-reflective-just-research-ethics.pdf" download="relational-reflective-just-research-ethics.pdf" target="_blank" rel="noopener" aria-label="Download the position paper in English as PDF (6 pages, 0.6 MB)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ENGLISH
 </a>
 <div class="scrim" id="scrim" hidden></div>
 <aside class="toc-panel" id="tocPanel" aria-label="Inhoudsopgave" aria-hidden="true">
