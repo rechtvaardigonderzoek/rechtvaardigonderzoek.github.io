@@ -92,7 +92,7 @@ strong{font-weight:600}
 ul.plain{margin:0;padding-left:1.2rem;display:flex;flex-direction:column;gap:.4rem}
 ul.plain ul{margin-top:.4rem;padding-left:1.2rem;display:flex;flex-direction:column;gap:.3rem}
 ul.plain li::marker{color:var(--marigold)}
-hr.ring{border:0;height:30px;margin:1rem 0;background:radial-gradient(circle at 50% 50%,transparent 7px,color-mix(in srgb,var(--marigold) 55%,transparent) 8px,var(--marigold) 9.5px,color-mix(in srgb,var(--marigold) 40%,transparent) 11.5px,transparent 13px) center/30px 30px no-repeat}
+hr.ring{border:0;height:28px;margin:1rem 0;background:radial-gradient(circle at 50% 50%,transparent 8px,var(--marigold) 9px,var(--marigold) 10.5px,transparent 11.5px) center/28px 28px no-repeat}
 
 /* footnote refs */
 a.fn{font-family:var(--font-head);font-weight:700;font-size:.7em;vertical-align:super;line-height:0;text-decoration:none;color:var(--marigold-ink);background:var(--marigold);border-radius:999px;padding:.1em .42em;margin-left:.12em}
@@ -267,10 +267,10 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Inhoud
 </button>
 
-<a class="pdf-btn" id="pdfBtn" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF gedownload" href="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" download="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" target="_blank" rel="noopener" aria-label="Download het position paper als PDF (6 pagina’s, 0,6 MB)">
+<a class="pdf-btn" id="pdfBtn" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF gedownload" href="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" download="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" target="_blank" rel="noopener" aria-label="Download het position paper als PDF (6 pagina’s, 0,8 MB)">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF
 </a>
-<a class="pdf-btn en" id="pdfBtnEn" lang="en" data-goatcounter-click="pdf-download-en" data-goatcounter-title="PDF downloaded (English)" href="relational-reflective-just-research-ethics.pdf" download="relational-reflective-just-research-ethics.pdf" target="_blank" rel="noopener" aria-label="Download the position paper in English as PDF (6 pages, 0.6 MB)">
+<a class="pdf-btn en" id="pdfBtnEn" lang="en" data-goatcounter-click="pdf-download-en" data-goatcounter-title="PDF downloaded (English)" href="relational-reflective-just-research-ethics.pdf" download="relational-reflective-just-research-ethics.pdf" target="_blank" rel="noopener" aria-label="Download the position paper in English as PDF (6 pages, 0.8 MB)">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ENGLISH
 </a>
 <div class="scrim" id="scrim" hidden></div>
@@ -410,7 +410,7 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
     </div>
   </div>
   <p><strong>Ten tweede vraagt dit om een collectief leerproces</strong>, waarin de voorstellen worden uitgeprobeerd, verder verfijnd en waar nodig aangevuld. We moedigen kennisinstellingen en hun ethische commissies, en de landelijke organisaties rond onderzoeksethiek, aan om hiermee aan de slag te gaan. Om dat gesprek op gang te brengen, voegen we een implementatietoolkit bij: een PowerPoint-presentatie die als gespreksleidraad kan dienen voor iedereen die dit gesprek in de eigen organisatie wil voeren. Waar gewenst denken we daarbij graag mee.</p>
-  <p><a class="toolkit-btn" data-goatcounter-click="toolkit-download-implementatie" data-goatcounter-title="Toolkit gedownload (implementatie)" href="implementatietoolkit-onderzoeksethiek.pptx" download="implementatietoolkit-onderzoeksethiek.pptx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download de implementatietoolkit <small>PowerPoint · 13 dia’s · 2,2 MB</small></a></p>
+  <p><a class="toolkit-btn" data-goatcounter-click="toolkit-download-implementatie" data-goatcounter-title="Toolkit gedownload (implementatie)" href="implementatietoolkit-onderzoeksethiek.pptx" download="implementatietoolkit-onderzoeksethiek.pptx" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download de implementatietoolkit <small>PowerPoint · 13 dia’s · 3,1 MB</small></a></p>
   <details class="sources">
     <summary>Bronnen bij het position paper</summary>
     <ul>
@@ -875,22 +875,23 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
 
   // one brushed ring: many overlapping, slightly off-round partial strokes
   function ring(ctx,R,cx,cy,r,color,w,density){
+    var passes=Math.round((10+R()*8)*(density||1));
     if(color==='mix')color=PAL[Math.floor(R()*PAL.length)];
-    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineJoin='round';
-    var rot=R()*Math.PI, sq=1+(R()-0.5)*0.12;
-    function P(a,rr){var x0=Math.cos(a)*rr*sq, y0=Math.sin(a)*rr/sq;return[cx+x0*Math.cos(rot)-y0*Math.sin(rot), cy+x0*Math.sin(rot)+y0*Math.cos(rot)]}
-    function path(a0,a1,rf){var st=Math.max(16,Math.round((a1-a0)*r/3));ctx.beginPath();for(var k=0;k<=st;k++){var a=a0+(a1-a0)*k/st,p=P(a,rf(a));k?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke()}
-    var d=density||1;
-    ctx.lineCap='butt';
-    for(var i=0;i<3;i++){ctx.globalAlpha=0.06+R()*0.08;ctx.lineWidth=w*(2.5+R()*2.5);var o=r*(0.97+R()*0.06);path(0,Math.PI*2,function(){return o})}
-    ctx.lineCap='round';
-    var passes=Math.round((5+R()*4)*d);
+    ctx.strokeStyle=color;ctx.lineCap='round';ctx.lineJoin='round';
     for(var i=0;i<passes;i++){
-      var rr=r*(0.93+R()*0.12), a=R()*Math.PI*2, end=a+Math.PI*(1.2+R()*0.8);
-      while(a<end){var seg=0.15+R()*0.7;ctx.globalAlpha=0.2+R()*0.45;ctx.lineWidth=Math.max(0.6,w*(0.3+R()*0.9));(function(q){path(a,Math.min(end,a+seg),function(t){return q*(1+Math.sin(t*5)*0.008)})})(rr);a+=seg+0.02+R()*0.14}
+      var rr=r*(0.88+R()*0.18), sq=1+(R()-0.5)*0.14, rot=R()*Math.PI;
+      var start=R()*Math.PI*2, span=Math.PI*(1.1+R()*1.0);
+      ctx.globalAlpha=0.15+R()*0.5; ctx.lineWidth=Math.max(0.6,w*(0.25+R()*1.4));
+      ctx.beginPath();
+      var steps=Math.max(24,Math.round(span*rr/4));
+      for(var k=0;k<=steps;k++){
+        var a=start+span*k/steps, wob=1+Math.sin(a*2.3+i)*0.012;
+        var x0=Math.cos(a)*rr*sq*wob, y0=Math.sin(a)*rr/sq*wob;
+        var x=cx+x0*Math.cos(rot)-y0*Math.sin(rot), y=cy+x0*Math.sin(rot)+y0*Math.cos(rot);
+        k?ctx.lineTo(x,y):ctx.moveTo(x,y);
+      }
+      ctx.stroke();
     }
-    var n=Math.round(r*1.3*d);
-    for(var j=0;j<n;j++){var a=R()*Math.PI*2, g=(R()+R()+R()-1.5)*w*1.8, p=P(a,r+g), s=0.6+R()*1.3;ctx.globalAlpha=0.15+R()*0.5;ctx.fillRect(p[0],p[1],s,s*(0.5+R()))}
     ctx.globalAlpha=1;
   }
   // brushed arc with arrowhead (like the care-cycle drawing)
@@ -910,54 +911,14 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
     ctx.globalAlpha=1;
   }
 
-  // brushed thread (relation) and pigment dot (voice), shared by the bands
-  function thread(ctx,R,pts,color,w,passes){
-    ctx.strokeStyle=color;ctx.lineCap='round';
-    for(var p=0;p<(passes||5);p++){
-      ctx.globalAlpha=0.16+R()*0.4;ctx.lineWidth=Math.max(0.6,w*(0.35+R()*0.9));
-      var j=w*1.6;ctx.beginPath();ctx.moveTo(pts[0][0]+(R()-.5)*j,pts[0][1]+(R()-.5)*j);
-      for(var k=1;k<pts.length-1;k++){var a=pts[k],b=pts[k+1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;if(k==pts.length-2){mx=b[0];my=b[1]}
-        ctx.quadraticCurveTo(a[0]+(R()-.5)*j,a[1]+(R()-.5)*j,mx+(R()-.5)*j,my+(R()-.5)*j)}
-      if(pts.length==2)ctx.lineTo(pts[1][0],pts[1][1]);
-      ctx.stroke()}
-    ctx.globalAlpha=1}
-  function speck(ctx,R,x,y,s,color){ctx.fillStyle=color;for(var i=0;i<4;i++){ctx.globalAlpha=0.35+R()*0.4;ctx.beginPath();ctx.ellipse(x+(R()-.5)*s*.3,y+(R()-.5)*s*.3,s*(0.75+R()*.35),s*(0.65+R()*.35),R()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
-
   var ART={
     hero:function(ctx,W,H,R,c){
-      // relational composition: rings as people/communities, brushed threads as relations, dots as voices
-      var m=Math.min(W,H), wide=W>H*1.3;
-      var cx=wide?W*0.78:W*0.84, cy=H*0.46, r=m*(wide?0.3:0.27);
-      function brushLine(pts,color,w,passes){
-        ctx.strokeStyle=color;ctx.lineCap='round';
-        for(var p=0;p<(passes||5);p++){
-          ctx.globalAlpha=0.18+R()*0.45;ctx.lineWidth=Math.max(0.6,w*(0.35+R()*0.9));
-          var j=w*1.6;ctx.beginPath();ctx.moveTo(pts[0][0]+(R()-.5)*j,pts[0][1]+(R()-.5)*j);
-          for(var k=1;k<pts.length-1;k++){var a=pts[k],b=pts[k+1],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;
-            if(k==pts.length-2){mx=b[0];my=b[1]}
-            ctx.quadraticCurveTo(a[0]+(R()-.5)*j,a[1]+(R()-.5)*j,mx+(R()-.5)*j,my+(R()-.5)*j)}
-          ctx.stroke()}
-        ctx.globalAlpha=1}
-      function arc(x,y,rr,a0,a1,color,w){var pts=[];for(var t=0;t<=16;t++){var a=a0+(a1-a0)*t/16;pts.push([x+Math.cos(a)*rr,y+Math.sin(a)*rr])}brushLine(pts,color,w,6)}
-      function dot(x,y,s,color){ctx.fillStyle=color;for(var i=0;i<4;i++){ctx.globalAlpha=0.35+R()*0.4;ctx.beginPath();ctx.ellipse(x+(R()-.5)*s*.3,y+(R()-.5)*s*.3,s*(0.75+R()*.35),s*(0.65+R()*.35),R()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
-      function wash(x,y,rr,color,a){for(var i=0;i<5;i++){ctx.globalAlpha=a*(0.5+R()*0.5);ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x+(R()-.5)*rr*.12,y+(R()-.5)*rr*.12,rr*(0.9+R()*.12),rr*(0.85+R()*.12),R()*3,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1}
-      // soft pigment washes behind the rings
-      wash(cx-r*0.1,cy+r*0.06,r*0.95,PAL[1],0.035);
-      wash(cx+r*0.95,cy+r*0.9,r*0.38,PAL[2],0.05);
-      // rings
-      ring(ctx,R,cx,cy,r,c.gold,2.6,1.1);
-      ring(ctx,R,cx+r*1.05,cy-r*0.55,m*0.085,PAL[1],1.6,0.9);
-      var sx=cx+r*0.95, sy=cy+r*0.9, sr=r*0.42; ring(ctx,R,sx,sy,sr,PAL[2],1.8,0.8);
-      var tx=cx-r*1.45, ty=cy-r*0.85, tr=m*0.06; ring(ctx,R,tx,ty,tr,PAL[0],1.4,0.8);
-      // open arcs echoing the main ring
-      arc(cx,cy,r*1.22,-2.5,-1.2,PAL[3],2);
-      arc(cx,cy,r*1.12,2.3,3.3,c.gold,1.8);
-      // threads linking the rings
-      brushLine([[tx+tr*0.9,ty+tr*0.5],[cx-r*0.9,cy-r*0.2],[cx-r*0.2,cy+r*0.55],[sx-sr*0.9,sy-sr*0.1]],PAL[3],2.2,7);
-      brushLine([[tx+tr*0.6,ty-tr*0.8],[cx-r*0.3,cy-r*1.35],[cx+r*0.8,cy-r*1.15],[cx+r*1.25,cy-r*0.4]],PAL[0],1.9,6);
-      // voices: small dots along the threads
-      var D=[[cx-r*0.9,cy-r*0.2,PAL[0]],[cx-r*0.2,cy+r*0.55,PAL[3]],[cx-r*0.3,cy-r*1.35,PAL[3]],[cx+r*0.8,cy-r*1.15,c.gold],[sx+sr*1.3,sy-sr*1.5,PAL[0]],[tx-tr*1.8,ty+tr*2.2,PAL[2]]];
-      for(var i=0;i<D.length;i++)dot(D[i][0],D[i][1],m*(0.009+R()*0.01),D[i][2]);
+      var n=Math.round(8+W/140);
+      for(var i=0;i<n;i++){
+        var x=W*(0.4+R()*0.7), y=H*(R()*1.1-0.05), r=Math.min(W,H)*(0.05+R()*R()*0.32);
+        ring(ctx,R,x,y,r,R()<0.38?c.gold:c.light,1.4+r/60, R()<0.3?0.6:1);
+      }
+      ring(ctx,R,W*0.82,H*0.42,Math.min(W,H)*0.36,c.gold,2.6,1.2);
     },
     three:function(ctx,W,H,R,c){var r=Math.min(H*0.3,W*0.12);for(var i=0;i<3;i++)ring(ctx,R,W*0.55+i*r*2.1,H*0.42,r,i==1?c.gold:c.light,2.4,1.3)},
     cycle:function(ctx,W,H,R,c){
@@ -965,37 +926,29 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
       for(var i=0;i<5;i++){var a=-Math.PI/2+i*2*Math.PI/5;ring(ctx,R,cx+Math.cos(a)*big,cy+Math.sin(a)*big,r,i==0?c.gold:c.light,2.2,1.4)}
       arrowArc(ctx,R,cx,cy,big*0.5,-2.4,-0.6,c.gold,2.4);
       arrowArc(ctx,R,cx,cy,big*0.5,0.75,2.55,c.gold,2.4);
-      for(var k=0;k<3;k++)ring(ctx,R,W*(0.05+R()*0.4),H*(R()*0.6),Math.min(W,H)*(0.03+R()*0.06),c.light,1,0.5);
-      for(var k=0;k<4;k++)speck(ctx,R,W*(0.15+R()*0.4),H*(0.15+R()*0.7),Math.min(W,H)*0.012,PAL[k%PAL.length]);
+      for(var k=0;k<6;k++)ring(ctx,R,W*(0.05+R()*0.4),H*(R()*0.6),Math.min(W,H)*(0.03+R()*0.06),c.light,1,0.5);
     },
     trust:function(ctx,W,H,R,c){
       var r=Math.min(H*0.38,W*0.2), cy=H*0.46, cx=W*0.68;
       ring(ctx,R,cx-r*0.55,cy,r,c.light,2.8,1.6);
       ring(ctx,R,cx+r*0.55,cy,r,c.gold,2.8,1.6);
-      for(var k=0;k<3;k++)ring(ctx,R,W*(0.05+R()*0.4),H*(R()*0.5),Math.min(W,H)*(0.02+R()*0.05),R()<0.3?c.gold:c.light,1,0.5);
-      thread(ctx,R,[[cx-r*2.1,cy+r*0.5],[cx-r*0.6,cy+r*1.05],[cx+r*0.6,cy-r*1.05],[cx+r*2.1,cy-r*0.4]],PAL[3],1.5,5);
-      speck(ctx,R,cx,cy-r*0.25,Math.min(W,H)*0.014,c.gold);speck(ctx,R,cx,cy+r*0.3,Math.min(W,H)*0.011,PAL[0]);
+      for(var k=0;k<7;k++)ring(ctx,R,W*(0.05+R()*0.9),H*(R()*0.5),Math.min(W,H)*(0.02+R()*0.05),R()<0.3?c.gold:c.light,1,0.5);
     },
     process:function(ctx,W,H,R,c){
       var n=7, y=H*0.46, x=W*0.08, maxr=Math.min(H*0.34,W*0.09);
-      var pts=[];
-      for(var i=0;i<n;i++){var t=(i+1)/n, r=maxr*(0.25+0.75*t); x+=r*1.25; var yy=y+(R()-0.5)*H*0.06; ring(ctx,R,x,yy,r,i==n-1?c.gold:c.light,1+2*t,0.7+t); pts.push([x,yy+r*(i%2?1.15:-1.15)]); x+=r*0.95;}
-      thread(ctx,R,[[W*0.04,y]].concat(pts),PAL[3],1.3,4);
+      for(var i=0;i<n;i++){var t=(i+1)/n, r=maxr*(0.25+0.75*t); x+=r*1.25; ring(ctx,R,x,y+(R()-0.5)*H*0.06,r,i==n-1?c.gold:c.light,1+2*t,0.7+t); x+=r*0.95;}
     },
     archive:function(ctx,W,H,R,c){
       var cols=Math.max(8,Math.round(W/70)), rows=4, cw=W/cols, ch=H*0.82/rows, r=Math.min(cw,ch)*0.32;
-      var hls=[];
-      for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){var hl=R()<0.12;ring(ctx,R,cw*(i+0.5),ch*(j+0.5),r*(0.8+R()*0.3),hl?c.gold:c.light,hl?2.2:1.2,hl?1.2:0.55);if(hl)hls.push([cw*(i+0.5),ch*(j+0.5)])}
-      var y0=ch*1.0;thread(ctx,R,[[0,y0+ch*0.1],[W*0.3,y0-ch*0.35],[W*0.6,y0+ch*0.4],[W,y0-ch*0.1]],c.gold,1.4,4);
+      for(var i=0;i<cols;i++)for(var j=0;j<rows;j++){var hl=R()<0.12;ring(ctx,R,cw*(i+0.5),ch*(j+0.5),r*(0.8+R()*0.3),hl?c.gold:c.light,hl?2.2:1.2,hl?1.2:0.55)}
     },
     table:function(ctx,W,H,R,c){
       var cx=W*0.66, cy=H*0.46, big=Math.min(H*0.32,W*0.2);
       ring(ctx,R,cx,cy,big,c.gold,3,1.7);
-      var n=11;for(var i=0;i<n;i++){var a=i*2*Math.PI/n+R()*0.2, d=big*1.42, r=big*(0.15+R()*0.12);ring(ctx,R,cx+Math.cos(a)*d,cy+Math.sin(a)*d*0.92,r,c.light,1.6,0.9);if(i%3==0)speck(ctx,R,cx+Math.cos(a+0.3)*big*1.18,cy+Math.sin(a+0.3)*big*1.1,Math.min(W,H)*0.011,PAL[i%PAL.length])}
+      var n=11;for(var i=0;i<n;i++){var a=i*2*Math.PI/n+R()*0.2, d=big*1.42, r=big*(0.15+R()*0.12);ring(ctx,R,cx+Math.cos(a)*d,cy+Math.sin(a)*d*0.92,r,c.light,1.6,0.9)}
     },
     quiet:function(ctx,W,H,R,c){
-      for(var i=0;i<8;i++){var r=Math.min(W,H)*(0.03+R()*0.12);ring(ctx,R,W*(0.3+R()*0.7),H*R(),r,R()<0.2?c.gold:c.light,1.2,0.6)}
-      for(var i=0;i<4;i++)speck(ctx,R,W*(0.35+R()*0.6),H*(0.1+R()*0.8),Math.min(W,H)*0.012,PAL[i%PAL.length]);
+      for(var i=0;i<14;i++){var r=Math.min(W,H)*(0.03+R()*0.12);ring(ctx,R,W*(0.3+R()*0.7),H*R(),r,R()<0.2?c.gold:c.light,1.2,0.6)}
     },
     badge:function(ctx,W,H,R,c,cv){
       // hand-written digit, built up from several jittered brush passes like the ink rings
