@@ -239,6 +239,8 @@ ol.notes li:target{background:var(--paper-2);outline:6px solid var(--paper-2)}
 .pdf-btn:hover svg{color:var(--marigold-ink)}
 .pdf-btn.en{top:calc(110px + env(safe-area-inset-top,0px));font-size:.78rem;letter-spacing:.06em}
 @media (max-width:640px){.pdf-btn.en{top:calc(62px + env(safe-area-inset-top,0px));right:calc(108px + env(safe-area-inset-right,0px))}.hero-inner{padding-top:7.5rem}}
+.pdf-row{display:none}
+@media (max-width:640px){.pdf-btn:not(.inline){display:none}.pdf-row{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 .4rem}.pdf-btn.inline{position:static;box-shadow:none;font-size:.82rem;padding:.35rem .85rem .35rem .65rem}.pdf-btn.inline.en{font-size:.74rem}.hero-inner{padding-top:4.75rem}}
 @media (max-width:699px){.hero{display:flex;flex-direction:column;min-height:calc(100svh + 3.5rem)}.hero-inner{flex:1;width:100%;justify-content:center;padding-bottom:clamp(6rem,16svh,9rem)}.hero h1{font-size:clamp(1.9rem,8.2vw,2.5rem)}}
 .toolkit-btn{display:inline-flex;align-items:center;gap:.5rem;margin:.2rem 0 1rem;font-family:var(--font-head);font-weight:800;font-size:.95rem;background:var(--marigold);color:var(--marigold-ink);border-radius:999px;padding:.6rem 1.1rem .6rem .9rem;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 .toolkit-btn svg{width:18px;height:18px}
@@ -317,6 +319,12 @@ nav.toc a[aria-current="true"]{border-left-color:var(--marigold);font-weight:700
 <div class="sheet-in">
 
 <section id="inleiding" class="sheet-in" style="padding:0">
+<div class="pdf-row"><a class="pdf-btn inline" id="pdfBtnM" data-goatcounter-click="pdf-download" data-goatcounter-title="PDF gedownload" href="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" download="relationele-reflectieve-rechtvaardige-onderzoeksethiek.pdf" target="_blank" rel="noopener" aria-label="Download het position paper als PDF (6 pagina’s, 0,8 MB)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>PDF
+</a>
+<a class="pdf-btn en inline" id="pdfBtnEnM" lang="en" data-goatcounter-click="pdf-download-en" data-goatcounter-title="PDF downloaded (English)" href="relational-reflective-just-research-ethics.pdf" download="relational-reflective-just-research-ethics.pdf" target="_blank" rel="noopener" aria-label="Download the position paper in English as PDF (6 pages, 0.8 MB)">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>ENGLISH
+</a></div>
   <p class="eyebrow muted">Position paper</p>
   <h2>Inleiding</h2>
   <p class="lede"><strong>Onderzoeksethiek als geïnstitutionaliseerd fenomeen is geleidelijk ontstaan als reactie op ethische schandalen in en na de Tweede Wereldoorlog,</strong> zoals de gruwelijke experimenten op gevangenen in Auschwitz (1941-45), het Milgram-experiment (1961-62) en het Tuskegee-syfilisonderzoek (1932-72).<a class="fn" href="#fn2" data-fn="2">2</a></p>
