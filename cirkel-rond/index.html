@@ -5278,7 +5278,7 @@ function openOwn(keep){
     <p class="otip">Toets hem: ${esc(fearFor(d.cap)[2])}</p>
     <p class="olab">Wanneer?</p>${chips(OWHEN,'when',d.when)}
     <label class="olab">Met wie?</label>${line('who',d.who,"Zonder namen, of gewoon “alleen”","Met wie?")}${ownNav(p,d,"Ik ga het proberen →")}`}
-  else if(p==='go'){const c=`Cirkel Rond: hoe ging het? Mijn stap: ${x.step.trim()} https://rechtvaardigonderzoek.github.io/cirkel-rond/`;h=H("Ga het nu proberen")+quoted(x.q)+`<p class="did2"><b>Jouw stap, ${esc({today:"vandaag",week:"deze week",next:"de volgende keer dat jullie elkaar zien"}[x.when])}${x.who?.trim()?', '+esc(/^(alleen|zelf|in m|in je)/i.test(x.who.trim())?x.who.trim():"met "+x.who.trim().replace(/^met /i,'')):''}:</b> ${esc(x.step)}</p>
+  else if(p==='go'){const c=`Cirkel Rond: hoe ging het? Mijn stap: ${x.step.trim()} https://rechtvaardigonderzoek.github.io/cirkel-rond/?lang=nl`;h=H("Ga het nu proberen")+quoted(x.q)+`<p class="did2"><b>Jouw stap, ${esc({today:"vandaag",week:"deze week",next:"de volgende keer dat jullie elkaar zien"}[x.when])}${x.who?.trim()?', '+esc(/^(alleen|zelf|in m|in je)/i.test(x.who.trim())?x.who.trim():"met "+x.who.trim().replace(/^met /i,'')):''}:</b> ${esc(x.step)}</p>
     <p class="did2"><b>Als je in je oude gewoonte schiet:</b> ${esc(pullOf(x.cap,ownMode(x)))}</p><p class="did2"><b>Een teken dat het werkt:</b> ${esc(SIGN[x.cap])}</p>
     <p>Je vraag wacht op je bij de poort. Kom terug als je het hebt geprobeerd, ook als het misging.</p>
     <p class="olab">Het spel kan je geen herinnering sturen. Dit kun je in je eigen agenda zetten:</p><textarea class="ota ocal" id="ocal" rows="5" readonly aria-label="Herinnering voor je agenda">${esc(c)}</textarea>
@@ -5970,7 +5970,7 @@ function ocGo(l,d){if(ocA)ocA.abort();ocA=new AbortController();ocL=l;document.d
   SND.face();WK.quit();document.getElementById('modal').classList.remove('open');document.getElementById('sheet').textContent='';ocG=OCB[l](ocA);ocG.start(d)}
 document.querySelector('.langsw').addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b||b.dataset.lang===ocL||!ocG)return;try{localStorage.setItem(OCK,b.dataset.lang)}catch(_){}ocGo(b.dataset.lang,ocG.state())});
 window.claude?.hot?.snapshot?.(()=>({...ocG?.state(),lang:ocL}));
-function ocStart(d){let l=d&&d.lang;if(!l)try{l=localStorage.getItem(OCK)}catch(_){}ocGo(l==='nl'?'nl':'en',d)}
+function ocStart(d){let l=d&&d.lang;if(!l)try{l=localStorage.getItem(OCK)}catch(_){}if(!l)l=new URLSearchParams(location.search).get('lang');ocGo(l==='nl'?'nl':'en',d)}
 if(window.claude?.hot?.ready)window.claude.hot.ready(ocStart);else ocStart(window.claude?.hot?.data??{});
 
 }
