@@ -1749,7 +1749,7 @@ html.walking{overflow:hidden}
 .wkhd b{transition:transform .35s}.wkst1.op .wkhd b{transform:translateX(5px)}
 .wkpawn{position:absolute;left:-9px;top:-27px;z-index:2;pointer-events:none;will-change:transform}.wkpawn span{display:block;transform-origin:50% 100%}.wkpawn svg{display:block}
 @media(prefers-reduced-motion:reduce){.wkfold,.wkmini,.wkdot,.wkhd b,#walk .wkin .wkl,#walk .wkst1.op .wkin .wkl{transition:none!important}}
-.wkhome .wkhi{grid-template-columns:1fr auto!important}.wkhome .wkpath{margin-top:24px}
+.wkhome .wkhi{grid-template-columns:1fr auto!important}.wkn1{white-space:nowrap;margin-right:8px}.wkrs{white-space:nowrap}.wkrs b{font-weight:400}.wkrs button{font:inherit;color:#3d6478;background:none;border:0;padding:6px 5px;margin:-6px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;border-radius:6px}.wkrs button:hover{background:#0000000d}.wkhome .wkpath{margin-top:24px}
 /* every animal its own place of the same width, so that the five rows line up */
 .wkmini{display:grid;grid-template-columns:repeat(3,37px);gap:0;justify-items:center}@media(max-width:360px){.wkmini{grid-template-columns:repeat(3,30px);gap:0}}
 /* the crane's visit in the reflection: it walks in, and then asks its question */
@@ -2123,9 +2123,9 @@ const WKI=(()=>{const f='#f0c96b',P={
   return `<img src="${WKB[k]}" width="44" height="44" alt="">`}})();
 // Walk with the crane: the overview of the circles and capacities, and the lessons. Texts: walk/*.txt
 const WK=(()=>{
-  const T={en:{ti:'Walk with the crane',name:'Full Circle',go:'Begin with the first lesson',on:'Go on: ',again:'Walk it once more',close:'Close',all:'Lessons',of:' of ',back:'Back',next:'Next',nl:'Next lesson',begin:'To begin',inq:'Exploring together',end:'To close',read:'read',
+  const T={en:{ti:'Walk with the crane',name:'Full Circle',go:'Begin with the first lesson',on:'Go on: ',again:'Walk it once more',close:'Close',all:'Lessons',rs:'Reset',rq:'Clear your progress?',ry:'Yes',rn:'No',of:' of ',back:'Back',next:'Next',nl:'Next lesson',begin:'To begin',inq:'Exploring together',end:'To close',read:'read',
       e:'Before we start',m:'A story',i:'The idea',l:'Look for yourself',t:'Talk it over',s:'A small step.',copy:'Copy the questions',copied:'Copied',nocopy:'Copying didn’t work here',last:'Last time I asked:',what:'What did you notice?',own:'Sit down in the Circle',lessons:'All lessons',start:'Begin here',goon:'Go on',sub:'29 short lessons',step:(a,b)=>`Step ${a} of ${b}`,pick:'Tap an answer. You can try them all.',put:'Tap to put the card back',lab:'Lesson'},
-    nl:{ti:'Op pad met de kraanvogel',name:'De Cirkel Rond',go:'Begin met de eerste les',on:'Verder met: ',again:'Loop hem nog een keer',close:'Sluiten',all:'Lessen',of:' van ',back:'Terug',next:'Verder',nl:'Volgende les',begin:'Om te beginnen',inq:'Samen onderzoeken',end:'Tot slot',read:'gelezen',
+    nl:{rs:'Opnieuw beginnen',rq:'Je voortgang wissen?',ry:'Ja',rn:'Nee',ti:'Op pad met de kraanvogel',name:'De Cirkel Rond',go:'Begin met de eerste les',on:'Verder met: ',again:'Loop hem nog een keer',close:'Sluiten',all:'Lessen',of:' van ',back:'Terug',next:'Verder',nl:'Volgende les',begin:'Om te beginnen',inq:'Samen onderzoeken',end:'Tot slot',read:'gelezen',
       e:'Vooraf',m:'Een verhaal',i:'Het idee',l:'Kijk zelf',t:'Om samen te bespreken',s:'Een kleine stap.',copy:'Kopieer de vragen',copied:'Gekopieerd',nocopy:'Kopiëren lukt hier niet',last:'De vorige keer vroeg ik:',what:'Wat viel je op?',own:'Schuif aan in de Cirkel',lessons:'Alle lessen',start:'Begin hier',goon:'Verder',sub:'29 korte lessen',step:(a,b)=>`Stap ${a} van ${b}`,pick:'Tik een antwoord aan. Je mag ze allemaal proberen.',put:'Tik om de kaart terug te leggen',lab:'Les'}};
   const ORDER=Object.keys(WALK.en),GRP=id=>id[0]==='w'?(+id[1]>3?'q':'w'):id[0]==='z'?'z':id.slice(0,2);
   const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),md=s=>e(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -2149,7 +2149,7 @@ const WK=(()=>{
     const stops=[['w','#3d6478',x.begin,['w1','w2','w3']],['q','#3d6478',x.inq,['w4','w8','w6','w7']],...AX.map(a=>[a.id,a.col,esc(a.circ.replace(/^(The|De) /,'')),[a.id+'0',...DIM.map(d=>key(a.id,d.id))]]),['z','#3d6478',x.end,['z1','z2']]];
     const row=(id,g)=>{const r=s.r[id],on=id===nx,m=!/\d$/.test(id),ti=m?esc(CAP[g][id.slice(2)][0]):e(w[id].t);return `<button class="wkl${r?' rd':''}${on?' nx':''}" data-w="go" data-id="${id}"><span class="wki">${m?mpSVG(id,30):'<i></i>'}</span><span class="wkt">${ti}</span>${r?`<span class="wkr">${TICK}<i class="sr">${x.read}</i></span>`:on?`<span class="wknx">${n||s.c&&s.c.i?x.goon:x.start}</span>`:''}</button>`};
     box.setAttribute('aria-label',x.ti);
-    box.innerHTML=`<div class="wkhome"><div class="wkhi"><div><h2 tabindex="-1">${x.ti}</h2><p>${n?n+x.of+ORDER.length+' '+x.all.toLowerCase():x.sub}</p></div><button class="wkq" data-w="quit" aria-label="${x.close}">✕</button></div>
+    box.innerHTML=`<div class="wkhome"><div class="wkhi"><div><h2 tabindex="-1">${x.ti}</h2><p>${n?`<span class="wkn1">${n+x.of+ORDER.length+' '+x.all.toLowerCase()}</span> <span class="wkrs"><button data-w="reset">${x.rs}</button></span>`:x.sub}</p></div><button class="wkq" data-w="quit" aria-label="${x.close}">✕</button></div>
       <ol class="wkpath"><li class="wkpawn" aria-hidden="true"><span>${crane(50)}</span></li>${stops.map(([g,col,name,ids])=>{const op=g===fold,dn=ids.filter(id=>s.r[id]).length,all=dn===ids.length;return `<li class="wkst1${op?' op':''}${all?' dn':''}" style="--s:${col}"><button class="wkhd" data-w="fold" data-g="${g}" aria-expanded="${op}"><i class="wkdot">${all?TICK:''}</i><b>${name}</b><span class="wkmini" aria-hidden="true">${ids.filter(id=>!/\d$/.test(id)).map(id=>mpSVG(id,30)).join('')}</span></button><div class="wkfold"${op?'':' inert'}><div class="wkin">${ids.map((id,j)=>row(id,g).replace('<button ',`<button style="--n:${j}" `)).join('')}</div></div></li>`}).join('')}</ol>
       ${nx?'':`<button class="wkgo big" data-w="go" data-id="w1">${x.again}</button>`}</div>`;
     box.scrollTop=0;pawn();const f=focus&&box.querySelector(`.wkl[data-id="${focus}"]`);if(f){f.scrollIntoView({block:'nearest'});f.focus({preventScroll:true})}else box.querySelector('h2').focus({preventScroll:true});
@@ -2192,6 +2192,9 @@ const WK=(()=>{
   function click(ev){const b=ev.target.closest('[data-w]');if(!b)return;const a=b.dataset.w;
     if(a==='quit'){SND.hit('close');quit();C.done();return}
     SND.hit(a==='go'||a==='nextl'?'open':a==='ans'||a==='big'||a==='lay'?'piece':'tap');if(a==='big')return big(+b.dataset.j);if(a==='lay')return void lay();
+    if(a==='reset'){const x=t(),p=box.querySelector('.wkrs');p.innerHTML=`<b>${x.rq}</b> <button data-w="resety">${x.ry}</button> <button data-w="resetn">${x.rn}</button>`;return void p.querySelector('[data-w=resetn]').focus({preventScroll:true})}
+    if(a==='resetn'){const p=box.querySelector('.wkrs');p.innerHTML=`<button data-w="reset">${t().rs}</button>`;return void p.firstChild.focus({preventScroll:true})}
+    if(a==='resety'){delete C.S.wk;st();C.save();return home()}
     if(a==='home')home(cur);else if(a==='fold')walk(b.dataset.g);else if(a==='go')go(b.dataset.id,st().c?.id===b.dataset.id?null:0);else if(a==='next'){i++;show()}else if(a==='back'){i--;show()}
     else if(a==='nextl')go(ORDER[ORDER.indexOf(cur)+1],0);
     else if(a==='ans'){ans[i]=+b.dataset.j;const y=box.querySelector('.wkst').scrollTop,j=b.dataset.j;show();const sc=box.querySelector('.wkst');sc.scrollTop=y;box.querySelector(`[data-w=ans][data-j="${j}"]`).focus({preventScroll:true});const r=box.querySelector('.wkrep').getBoundingClientRect(),v=sc.getBoundingClientRect();if(r.bottom>v.bottom-6)sc.scrollTop+=r.bottom-v.bottom+14}
