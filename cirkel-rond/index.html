@@ -1192,7 +1192,7 @@ button.vback:hover{background:#f7ead0}
 .lbox b{font-size:22px;line-height:1.15}.lbox p{font-size:16.5px;line-height:1.42}
 .lbox .qq{font-size:21px;line-height:1.3;color:#7d4a10}
 .debrief details.more summary{font-size:16px;min-height:32px}
-.dfoot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:30px;border-top:1px solid var(--gold);margin-top:24px;padding-top:18px}
+.dfoot{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;border-top:1px solid var(--gold);margin-top:24px;padding-top:18px}
 .scenbox{background:none;border:0;padding:0;margin:0;border-radius:0;gap:14px}
 .scenbox .scvig svg{width:56px;height:56px}
 .scenbox small{font-size:14.5px}.scenbox b{font-size:20px}.scenbox .src{font-size:15px;margin:2px 0 0}
@@ -3894,8 +3894,6 @@ function accompanySection(){
     <div class="moves3 two">${g.order2.map((i,n)=>abc(i,n,'adjust',esc(F.adj[g.move][i]))).join('')}</div>`}
   return `<section class="accompany wide3">${head}${b}</section>`;
 }
-function scenarioBox(g){const t=typ(g.type),k=key(g.ax,g.dim);
-  return `<div class="scenbox" style="--c:${ax(g.ax).col}"><span class="scvig">${vigSVG(t.id,64)}</span><div><small>Where this story comes from</small><b>${esc(t.name)}</b><p class="src">${esc(t.srcs[k])}</p></div></div>`}
 /* the question from the introduction comes back: the ring closes when both sides were held together, and stays open when they weren't */
 const fullq=ok=>`<div class="fullq${ok?' ok':''}${UI.splash?' late':''}"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="22" r="17" class="fq0"/><circle cx="22" cy="22" r="17" class="fq1" pathLength="100" transform="rotate(${ok?-90:43} 22 22)"/></svg><p>Have we come full circle?</p></div>`;
 /* the crane drops by with the question to carry */
@@ -3910,7 +3908,7 @@ function lostDebrief(){
       <div class="lbox" style="--s:${KC[d.id]}"><span class="lic">${mpSVG(k,30)}</span><div><small>The move that was missing</small><b>${esc(d.name)}</b><p>Without ${esc(d.name.toLowerCase())}, a village often falls into <i>${esc(lc(d.pattern))}</i>: ${esc(d.desc)}.</p></div></div>
       <details class="more" open><summary>What the voices around the fire said</summary><ol class="heard">${voicesOf(g).map((t,i)=>`<li class="${i<g.voices?'':'unheard'}">${sayLi(fillT(t,typ(g.type).t))}</li>`).join('')}</ol></details>
     </div></div>
-    <div class="dfoot">${scenarioBox(g)}<div class="pathbox wide"><h4>The path you took</h4>${pathHTML(g)}</div></div>
+    <div class="dfoot"><div class="pathbox wide"><h4>The path you took</h4>${pathHTML(g)}</div></div>
     <div class="nextrow"><button class="btn go big" data-act="new">Visit another village →</button><button class="btn big" data-act="home">Back to the gate</button></div></section>`;
 }
 function debrief(){
@@ -3928,7 +3926,7 @@ function debrief(){
         <ol class="heard">${voicesOf(g).map((t,i)=>`<li class="${i<g.voices?'':'unheard'}">${sayLi(fillT(t,typ(g.type).t))}</li>`).join('')}</ol>
         <p>They kept speaking of ${esc(a.listen)}. There was room for ${esc(d.has)}, but not ${esc(d.name.toLowerCase())}.</p></details>
     </div></div>${stormHTML(g,k)}
-    <div class="dfoot">${scenarioBox(g)}<div class="pathbox wide"><h4>The path you took</h4>${pathHTML(g)}</div></div>${ownEnd()}
+    <div class="dfoot"><div class="pathbox wide"><h4>The path you took</h4>${pathHTML(g)}</div></div>${ownEnd()}
     <div class="nextrow"><button class="btn go big" data-act="new">Next village →</button><button class="btn big" data-act="home">Back to the gate</button></div>
   </section>`;
 }
@@ -5784,8 +5782,6 @@ function accompanySection(){
     <div class="moves3 two">${g.order2.map((i,n)=>abc(i,n,'adjust',esc(F.adj[g.move][i]))).join('')}</div>`}
   return `<section class="accompany wide3">${head}${b}</section>`;
 }
-function scenarioBox(g){const t=typ(g.type),k=key(g.ax,g.dim);
-  return `<div class="scenbox" style="--c:${ax(g.ax).col}"><span class="scvig">${vigSVG(t.id,64)}</span><div><small>Waar dit verhaal vandaan komt</small><b>${esc(t.name)}</b><p class="src">${esc(t.srcs[k])}</p></div></div>`}
 /* the question from the introduction comes back: the ring closes when both sides were held together, and stays open when they weren't */
 const fullq=ok=>`<div class="fullq${ok?" ok":''}${UI.splash?" late":''}"><svg viewBox="0 0 44 44" width="38" height="38" aria-hidden="true"><circle cx="22" cy="22" r="17" class="fq0"/><circle cx="22" cy="22" r="17" class="fq1" pathLength="100" transform="rotate(${ok?-90:43} 22 22)"/></svg><p>Is daarmee de cirkel rond?</p></div>`;
 /* the crane drops by with the question to carry */
@@ -5800,7 +5796,7 @@ function lostDebrief(){
       <div class="lbox" style="--s:${KC[d.id]}"><span class="lic">${mpSVG(k,30)}</span><div><small>De zet die ontbrak</small><b>${esc(d.name)}</b><p>Zonder ${esc(d.name.toLowerCase())} belandt een dorp vaak in <i>${esc(lc(d.pattern))}</i>: ${esc(d.desc)}.</p></div></div>
       <details class="more" open><summary>Wat de stemmen rond het vuur zeiden</summary><ol class="heard">${voicesOf(g).map((t,i)=>`<li class="${i<g.voices?'':'unheard'}">${sayLi(fillT(t,typ(g.type).t))}</li>`).join('')}</ol></details>
     </div></div>
-    <div class="dfoot">${scenarioBox(g)}<div class="pathbox wide"><h4>De weg die je nam</h4>${pathHTML(g)}</div></div>
+    <div class="dfoot"><div class="pathbox wide"><h4>De weg die je nam</h4>${pathHTML(g)}</div></div>
     <div class="nextrow"><button class="btn go big" data-act="new">Bezoek een ander dorp →</button><button class="btn big" data-act="home">Terug naar de poort</button></div></section>`;
 }
 function debrief(){
@@ -5818,7 +5814,7 @@ function debrief(){
         <ol class="heard">${voicesOf(g).map((t,i)=>`<li class="${i<g.voices?'':'unheard'}">${sayLi(fillT(t,typ(g.type).t))}</li>`).join('')}</ol>
         <p>Ze bleven praten over ${esc(a.listen)}. Er was wel ruimte voor ${esc(d.has)}, maar niet voor ${esc(d.name.toLowerCase())}.</p></details>
     </div></div>${stormHTML(g,k)}
-    <div class="dfoot">${scenarioBox(g)}<div class="pathbox wide"><h4>De weg die je nam</h4>${pathHTML(g)}</div></div>${ownEnd()}
+    <div class="dfoot"><div class="pathbox wide"><h4>De weg die je nam</h4>${pathHTML(g)}</div></div>${ownEnd()}
     <div class="nextrow"><button class="btn go big" data-act="new">Volgend dorp →</button><button class="btn big" data-act="home">Terug naar de poort</button></div>
   </section>`;
 }
