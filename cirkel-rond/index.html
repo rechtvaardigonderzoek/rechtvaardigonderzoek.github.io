@@ -1834,6 +1834,9 @@ html.walking{overflow:hidden}
 
 .top .brand small{display:block!important;font-size:14px;line-height:1.2;color:#6b5a3c;margin-top:2px;font-weight:400}
 @media(max-width:640px){.top .brand small{font-size:12px;max-width:150px;text-wrap:balance}}
+
+/* the full names of the circles, on one line on a phone */
+@media(max-width:412px){.wkhd{gap:10px}.wkhd b{font-size:clamp(17px,4.75vw,20.5px)}.wkmini{grid-template-columns:repeat(3,29px)}.wkmini svg{height:24px}}
 </style>
 </head>
 <body>
@@ -2146,7 +2149,7 @@ const WK=(()=>{
   function home(focus){const cur0=cur;cur=null;clearTimeout(later);const s=st(),x=t(),w=W(),{AX,DIM,CAP,key,mpSVG,esc}=C;
     const nx=s.c&&w[s.c.id]?s.c.id:ORDER.find(id=>!s.r[id]),n=Object.keys(s.r).filter(id=>w[id]).length;
     fold=GRP(focus||nx||'w1');const gone=focus&&cur0===focus&&s.last===focus&&nx&&GRP(nx)!==fold&&ORDER.filter(id=>GRP(id)===fold).every(id=>s.r[id])?GRP(nx):null;
-    const stops=[['w','#3d6478',x.begin,['w1','w2','w3']],['q','#3d6478',x.inq,['w4','w8','w6','w7']],...AX.map(a=>[a.id,a.col,esc(a.circ.replace(/^(The|De) /,'')),[a.id+'0',...DIM.map(d=>key(a.id,d.id))]]),['z','#3d6478',x.end,['z1','z2']]];
+    const stops=[['w','#3d6478',x.begin,['w1','w2','w3']],['q','#3d6478',x.inq,['w4','w8','w6','w7']],...AX.map(a=>[a.id,a.col,esc(a.circ),[a.id+'0',...DIM.map(d=>key(a.id,d.id))]]),['z','#3d6478',x.end,['z1','z2']]];
     const row=(id,g)=>{const r=s.r[id],on=id===nx,m=!/\d$/.test(id),ti=m?esc(CAP[g][id.slice(2)][0]):e(w[id].t);return `<button class="wkl${r?' rd':''}${on?' nx':''}" data-w="go" data-id="${id}"><span class="wki">${m?mpSVG(id,30):'<i></i>'}</span><span class="wkt">${ti}</span>${r?`<span class="wkr">${TICK}<i class="sr">${x.read}</i></span>`:on?`<span class="wknx">${n||s.c&&s.c.i?x.goon:x.start}</span>`:''}</button>`};
     box.setAttribute('aria-label',x.ti);
     box.innerHTML=`<div class="wkhome"><div class="wkhi"><div><h2 tabindex="-1">${x.ti}</h2><p>${n?`<span class="wkn1">${n+x.of+ORDER.length+' '+x.all.toLowerCase()}</span> <span class="wkrs"><button data-w="reset">${x.rs}</button></span>`:x.sub}</p></div><button class="wkq" data-w="quit" aria-label="${x.close}">✕</button></div>
