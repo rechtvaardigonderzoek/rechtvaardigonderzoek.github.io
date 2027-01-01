@@ -1641,7 +1641,7 @@ html.walking{overflow:hidden}
 .wkles h2{font-size:27px;margin:12px 0 0!important}
 .wkd{display:flex;gap:6px;margin:12px 0 4px}.wkd i{flex:1;height:6px;border-radius:3px;background:#dccfae}.wkd i.on{background:var(--cr)}
 .wkst{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;margin:0 -6px;padding:10px 6px}.wkmid,.wktalk{margin:auto 0;animation:wkin .32s ease-out}.wkmid .wkc{margin:16px 0 0 14px}.wkmid .wkc.nod{transform-origin:45% 100%;animation:wknod .7s ease-out}
-.wkwas{background:#e6edee;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:16.5px;line-height:1.4}.wkwas small{color:var(--crd);font-size:inherit;font-weight:700}
+
 .wko{display:grid;gap:8px;margin:4px 0 0}#walk .wko button{text-align:left;background:#f6f0e6;border:1.5px solid #cbbb9c;border-radius:11px;padding:10px 14px;min-height:46px;font-size:18px;line-height:1.3}#walk .wko button:hover{border-color:var(--cr)}#walk .wko button[aria-pressed=true]{background:var(--cr);border-color:var(--cr);color:#fff}
 .wktalk h3{color:var(--crd);font-size:25px;margin:0 0 2px}.wktalk .wklead{color:#5b5140;font-size:17px;margin:0 0 14px}.wktalk ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}.wktalk li{background:#faf6ee;border:1px solid #d3b566;border-radius:12px;padding:12px 16px;font-size:18.5px;line-height:1.4;margin:0}.wktalk li::before{content:none}
 .wkstep{background:#e6edee;border-radius:12px;padding:12px 16px;margin:12px 0 0;font-size:18.5px;line-height:1.4;max-width:none}.wkstep b{color:var(--crd)}.wktalk .wkc{margin:14px 0 0 12px}
@@ -1677,7 +1677,7 @@ html.walking{overflow:hidden}
 .gate .duocol+.copyr{margin-top:34px!important}
 /* the story of a lesson: a short parable on one screen */
 .wkb.m p{margin-bottom:8px;line-height:1.42}.wkb.m .ask{border-top:1px solid #e0d3ba;margin-top:13px;padding-top:11px}
-.wktalk .wklead{font-size:18px;line-height:1.42;color:#3d3426;margin:4px 0 14px}.wktalk .wkwas{margin:12px 0 0;font-size:16.5px}
+.wktalk .wklead{font-size:18px;line-height:1.42;color:#3d3426;margin:4px 0 14px}
 @media (max-width:480px){.wkb.m{font-size:17.5px}.wkmid .wkb.m+.wkc{height:58px;width:auto;margin-top:13px}.wktalk .wklead{font-size:17px}}
 @media (max-height:760px) and (max-width:480px){.wkmid .wkb.m+.wkc,.wktalk .wkc{display:none}.wkb.m::after{content:none}.wkb.m{padding:12px 15px 13px}.wkb.m p{margin-bottom:7px;line-height:1.38}}
 /* answers: picture cards side by side, spoken sentences as speech bubbles */
@@ -1710,11 +1710,11 @@ html.walking{overflow:hidden}
 #walk .wkcards button{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:#faf6ee;border:1.5px solid var(--s);border-top-width:9px;border-radius:14px;padding:15px 13px 16px;font-size:18.5px;line-height:1.36;box-shadow:0 4px 0 color-mix(in srgb,var(--s) 38%,#ebdfc6),0 9px 16px #2a1c0a1f;transform:rotate(-1.6deg);transition:transform .18s;animation:wkdeal .5s cubic-bezier(.3,1.3,.5,1) .12s backwards}
 #walk .wkcards button:nth-child(2){transform:rotate(1.4deg);animation-delay:.3s}#walk .wkcards button:hover,#walk .wkcards button:focus-visible{transform:translateY(-4px)}
 @keyframes wkdeal{from{opacity:0;transform:translateY(-70px) rotate(9deg) scale(.7)}}
-.wktalk .wkstep{display:flex;align-items:center;gap:14px;background:none;border:2px dashed #9db4bd;border-radius:14px;margin-top:20px;padding:10px 15px}.wktr{flex:none;color:var(--cr)}.wktalk .wkwas{background:none;padding:0 4px;text-align:center;margin-top:12px;color:#5b5140}
+.wktalk .wkstep{display:flex;align-items:center;gap:14px;background:none;border:2px dashed #9db4bd;border-radius:14px;margin-top:20px;padding:10px 15px}.wktr{flex:none;color:var(--cr)}
 #walk .wkbig{position:fixed;inset:0;z-index:3;border:0;border-radius:0;margin:0;padding:22px;background:#2a1c0aa8;display:flex;align-items:center;justify-content:center;animation:wkfade .2s}
 .wkbc{display:flex;flex-direction:column;justify-content:center;gap:26px;width:min(520px,100%);min-height:min(440px,64vh);box-sizing:border-box;background:#faf6ee;border-radius:22px;border-top:16px solid var(--s);padding:30px 26px 22px;text-align:center;box-shadow:0 18px 50px #0006;animation:wkpick .36s cubic-bezier(.3,1.35,.5,1)}.wkbc b{font:400 32px/1.3 "IM Fell English",serif;color:#221a14;margin:auto 0}.wkbc small{font-size:16px;color:#6b5f49}
 @keyframes wkfade{from{opacity:0}}@keyframes wkpick{from{transform:translateY(60px) rotate(-5deg) scale(.6)}}
-@media (max-width:480px){.wkfire{margin-top:10px}.wkfire img{width:150px}.wktalk .wkfire h3{font-size:23px}.wktalk .wktell.on .wkrep{font-size:16.5px;padding:11px 14px 12px}.wktalk .wktell .wkc{height:64px}.wkcards{gap:11px;margin:9px 2px 0}#walk .wkcards button{font-size:16.5px;line-height:1.32;padding:11px 9px 12px}.wktalk .wkstep{font-size:16.5px;margin-top:16px;padding:8px 13px}.wktr{width:32px;height:44px}.wktalk .wkwas{font-size:15.5px;margin-top:10px}.wkbc b{font-size:29px}}
+@media (max-width:480px){.wkfire{margin-top:10px}.wkfire img{width:150px}.wktalk .wkfire h3{font-size:23px}.wktalk .wktell.on .wkrep{font-size:16.5px;padding:11px 14px 12px}.wktalk .wktell .wkc{height:64px}.wkcards{gap:11px;margin:9px 2px 0}#walk .wkcards button{font-size:16.5px;line-height:1.32;padding:11px 9px 12px}.wktalk .wkstep{font-size:16.5px;margin-top:16px;padding:8px 13px}.wktr{width:32px;height:44px}.wkbc b{font-size:29px}}
 @media (max-height:760px) and (max-width:480px){.wktalk .wktell .wkc{display:block;height:56px}.wkfire{display:flex;align-items:center;justify-content:center;gap:10px}.wkfire img{width:88px;margin:0}}
 @media (prefers-reduced-motion:reduce){#walk .wkcards button,.wkbc,#walk .wkbig{animation:none}}
 #walk .wkcards button::after{content:"";position:absolute;right:8px;bottom:8px;width:8px;height:8px;border:solid var(--s);border-width:0 2px 2px 0;border-radius:0 0 3px 0;opacity:.75}
@@ -2127,9 +2127,9 @@ const WKI=(()=>{const f='#f0c96b',P={
 // Walk with the crane: the overview of the circles and capacities, and the lessons. Texts: walk/*.txt
 const WK=(()=>{
   const T={en:{ti:'Walk with the crane',name:'Full Circle',go:'Begin with the first lesson',on:'Go on: ',again:'Walk it once more',close:'Close',all:'Lessons',rs:'Reset',rq:'Clear your progress?',ry:'Yes',rn:'No',of:' of ',back:'Back',next:'Next',nl:'Next lesson',begin:'To begin',inq:'Exploring together',end:'To close',read:'read',
-      e:'Before we start',m:'A story',i:'The idea',l:'Look for yourself',t:'Talk it over',s:'A small step.',copy:'Copy the questions',copied:'Copied',nocopy:'Copying didn’t work here',last:'Last time I asked:',what:'What did you notice?',own:'Sit down in the Circle',lessons:'All lessons',start:'Begin here',goon:'Go on',sub:'29 short lessons',step:(a,b)=>`Step ${a} of ${b}`,pick:'Tap an answer. You can try them all.',put:'Tap to put the card back',lab:'Lesson'},
+      e:'Before we start',m:'A story',i:'The idea',l:'Look for yourself',t:'Talk it over',s:'A small step.',copy:'Copy the questions',copied:'Copied',nocopy:'Copying didn’t work here',own:'Sit down in the Circle',lessons:'All lessons',start:'Begin here',goon:'Go on',sub:'29 short lessons',step:(a,b)=>`Step ${a} of ${b}`,pick:'Tap an answer. You can try them all.',put:'Tap to put the card back',lab:'Lesson'},
     nl:{rs:'Opnieuw beginnen',rq:'Je voortgang wissen?',ry:'Ja',rn:'Nee',ti:'Op pad met de kraanvogel',name:'De Cirkel Rond',go:'Begin met de eerste les',on:'Verder met: ',again:'Loop hem nog een keer',close:'Sluiten',all:'Lessen',of:' van ',back:'Terug',next:'Verder',nl:'Volgende les',begin:'Om te beginnen',inq:'Samen onderzoeken',end:'Tot slot',read:'gelezen',
-      e:'Vooraf',m:'Een verhaal',i:'Het idee',l:'Kijk zelf',t:'Om samen te bespreken',s:'Een kleine stap.',copy:'Kopieer de vragen',copied:'Gekopieerd',nocopy:'Kopiëren lukt hier niet',last:'De vorige keer vroeg ik:',what:'Wat viel je op?',own:'Schuif aan in de Cirkel',lessons:'Alle lessen',start:'Begin hier',goon:'Verder',sub:'29 korte lessen',step:(a,b)=>`Stap ${a} van ${b}`,pick:'Tik een antwoord aan. Je mag ze allemaal proberen.',put:'Tik om de kaart terug te leggen',lab:'Les'}};
+      e:'Vooraf',m:'Een verhaal',i:'Het idee',l:'Kijk zelf',t:'Om samen te bespreken',s:'Een kleine stap.',copy:'Kopieer de vragen',copied:'Gekopieerd',nocopy:'Kopiëren lukt hier niet',own:'Schuif aan in de Cirkel',lessons:'Alle lessen',start:'Begin hier',goon:'Verder',sub:'29 korte lessen',step:(a,b)=>`Stap ${a} van ${b}`,pick:'Tik een antwoord aan. Je mag ze allemaal proberen.',put:'Tik om de kaart terug te leggen',lab:'Les'}};
   const ORDER=Object.keys(WALK.en),GRP=id=>id[0]==='w'?(+id[1]>3?'q':'w'):id[0]==='z'?'z':id.slice(0,2);
   const e=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;'),md=s=>e(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
   const words=s=>e(s).split(' ').map((v,k)=>`<span style="--n:${k}">${v}</span>`).join(' ');
@@ -2170,12 +2170,12 @@ const WK=(()=>{
   /* one lesson: bubble by bubble, and at the end the questions */
   function go(id,at){cur=id;ans={};const n=W()[id].b.length;i=at!=null?at:st().c?.id===id?Math.min(st().c.i,n):0;show()}
   function where(){const g=GRP(cur),a=C.AX.find(a=>a.id===g),ids=ORDER.filter(x=>GRP(x)===g);return `<b>${a?C.esc(a.circ):g==='w'?t().begin:g==='q'?t().inq:t().end}</b> · ${ids.indexOf(cur)+1}${t().of}${ids.length}`}
-  function show(){const x=t(),l=W()[cur],n=l.b.length,fin=i>=n,b=l.b[i],s=st(),k=ORDER.indexOf(cur),prev=ORDER[k-1],was=fin&&prev&&(s.last===prev||s.was===cur);if(was)s.was=cur;s.c={id:cur,i};if(fin){s.r[cur]=1;s.last=cur;s.c=ORDER[k+1]?{id:ORDER[k+1],i:0}:null}C.save();
+  function show(){const x=t(),l=W()[cur],n=l.b.length,fin=i>=n,b=l.b[i],s=st(),k=ORDER.indexOf(cur);s.c={id:cur,i};if(fin){s.r[cur]=1;s.last=cur;s.c=ORDER[k+1]?{id:ORDER[k+1],i:0}:null}C.save();
     let mid;
     if(fin){const g=C.AX.find(a=>a.id===GRP(cur));mid=`<div class="wktalk" style="--s:${g?g.col:'#3d6478'}"><div class="wktell on say">${crane(76)}<div class="wkrep"><p>${md(l.w)}</p></div></div>
       <div class="wkfire"><img src="${C.fire}" alt=""><h3>${x.t}</h3></div>
       <div class="wkcards">${l.q.map((q,j)=>`<button data-w="big" data-j="${j}"><span>${md(q)}</span></button>`).join('')}</div>
-      <p class="wkstep">${track}<span><b>${x.s}</b> ${md(l.s)}</span></p>${was?`<p class="wkwas"><small>${x.last}</small> ${md(W()[prev].s)} <b>${x.what}</b></p>`:''}</div>`}
+      <p class="wkstep">${track}<span><b>${x.s}</b> ${md(l.s)}</span></p></div>`}
     else{const a=ans[i],lay=!b.o.length?'':/^‘/.test(b.o[0][0])?'say':cur==='me0'?'row':b.o.length===4?'four':'three';mid=`<div class="wkmid">
       <div class="wkb ${b.k}"><small>${b.n?e(b.n):x[b.k]}</small>${b.p.map(p=>`<p>${md(p)}</p>`).join('')}${b.o.length?`<div class="wko ${lay}" role="group">${b.o.map((o,j)=>{const ic=WKI(cur,j,C.mpSVG);return `<button data-w="ans" data-j="${j}" aria-pressed="${a===j}">${ic?`<span class="wkic">${ic}</span>`:''}<span>${md(o[0])}</span></button>`}).join('')}</div>`:b.a?`<p class="ask">${md(b.a)}</p>`:''}</div>${b.o.length?`<div class="wktell${a!=null?' on':''}">${crane(92,a!=null?'hop':'nod')}<div class="wkrep" aria-live="polite">${a!=null?`<p>${words(b.o[a][1])}</p>`:`<p class="hint">${x.pick}</p>`}</div></div>`:crane(92,'nod')}</div>`}
     const lastL=k===ORDER.length-1;
